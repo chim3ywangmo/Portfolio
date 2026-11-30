@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonials admin</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Roboto:wght@400;500&family=Fira+Mono&display=swap">
+<style>
+:root{--bg:#FFFFFF;--bg2:#F8FAFC;--chip:#F1F5F9;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--teal:#3F8A79;--btn:#0F172A;--btn-ink:#F8FAFC;--err:#B42318;--ok:#1B7F5C;--warn:#B54708;
+ --d:"Bitter",Georgia,"Times New Roman",serif;--b:"Roboto",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--m:"Fira Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1120;--bg2:#111A2E;--chip:#1E293B;--ink:#E2E8F0;--mut:#94A3B8;--line:#1E293B;--teal:#5CC9B0;--btn:#E2E8F0;--btn-ink:#0F172A;--err:#F97066;--ok:#47CD9B;--warn:#FDB022;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1120;--bg2:#111A2E;--chip:#1E293B;--ink:#E2E8F0;--mut:#94A3B8;--line:#1E293B;--teal:#5CC9B0;--btn:#E2E8F0;--btn-ink:#0F172A;--err:#F97066;--ok:#47CD9B;--warn:#FDB022;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 var(--b)}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.w{max-width:980px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;flex-wrap:wrap}
+.mark{font:700 18px var(--d);text-decoration:none}
+h1{font:700 clamp(26px,5vw,36px)/1.2 var(--d);margin:24px 0 6px}
+.mut{color:var(--mut)}
+.lab{font:400 13px var(--m);color:var(--teal)}
+button,.btn{font:500 14px var(--b);border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer;min-height:38px}
+button.p{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+button.d{color:var(--err)}
+button[disabled]{opacity:.55;cursor:default}
+input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],select,textarea{width:100%;font:400 15px/1.5 var(--b);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+textarea{min-height:130px;resize:vertical}
+label.f{display:grid;gap:4px;font:500 13px var(--b);color:var(--mut)}
+#login{max-width:380px;margin:60px auto;display:grid;gap:14px}
+#app{display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px;background:var(--bg2);display:grid;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.badge{font:400 12px var(--m);padding:2px 8px;border-radius:3px;background:var(--chip)}
+.badge.pending{color:var(--warn)}.badge.approved{color:var(--ok)}.badge.rejected{color:var(--err)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.ck input{margin-top:4px;accent-color:var(--teal)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.meta{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.msg{min-height:1.4em;font-size:14px}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+details.add{margin:10px 0 24px}
+details.add summary{cursor:pointer;font-weight:500}
+.empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:10px}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="mark" href="./">Chimi Wangmo</a><span class="lab">testimonials admin</span></div></header>
+<main class="w">
+ <form id="login" autocomplete="on">
+  <h1 style="margin:0">Sign in</h1>
+  <label class="f">Password<input type="password" id="pw" autocomplete="current-password" required></label>
+  <button class="p" type="submit">Sign in</button>
+  <div class="msg" id="lmsg" aria-live="polite"></div>
+ </form>
+ <div id="app">
+  <h1>Testimonials</h1>
+  <p class="mut">Review what people send, edit the wording if they agreed, then approve it to show it on the site. Nothing appears publicly until you approve it.</p>
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <div class="tabs" id="tabs"></div>
+   <div class="row"><a class="btn" id="exp" href="/api/admin/export" style="text-decoration:none;display:inline-flex;align-items:center">Export backup</a><button id="out" type="button">Sign out</button></div>
+  </div>
+  <div class="msg" id="gmsg" aria-live="polite"></div>
+  <details class="add"><summary>Add one yourself (for example a LinkedIn recommendation)</summary>
+   <div class="card" id="addcard"></div>
+  </details>
+  <div id="list"></div>
+ </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,props,...kids)=>{const e=document.createElement(t);if(props)for(const k in props){if(k==='class')e.className=props[k];else if(k==='text')e.textContent=props[k];else if(k in e&&k!=='style')e[k]=props[k];else e.setAttribute(k,props[k])}kids.flat().forEach(c=>c!=null&&e.append(c));return e};
+let all=[],filter='pending';
+const REL=['','Colleague','Manager or supervisor','Student or mentee','Collaborator','Stakeholder or user','Other'];
+
+async function api(path,opts){
+ const r=await fetch(path,Object.assign({credentials:'same-origin',headers:{'content-type':'application/json'}},opts));
+ let j={};try{j=await r.json()}catch(e){}
+ if(r.status===401&&path!=='/api/admin/login')showLogin();
+ if(!r.ok||j.ok===false)throw new Error(j.error||('Request failed ('+r.status+')'));
+ return j;
+}
+function showLogin(){$('#app').style.display='none';$('#login').style.display='grid'}
+function showApp(){$('#login').style.display='none';$('#app').style.display='block'}
+const say=(sel,t,cls)=>{const m=$(sel);m.textContent=t||'';m.className='msg'+(cls?' '+cls:'')};
+
+$('#login').addEventListener('submit',async e=>{e.preventDefault();say('#lmsg','Signing in…');
+ try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});$('#pw').value='';say('#lmsg','');await load();showApp()}
+ catch(err){say('#lmsg',err.message,'err')}});
+$('#out').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'})}catch(e){}showLogin()});
+
+async function load(){const j=await api('/api/admin/testimonials');all=j.testimonials;render()}
+
+function counts(){const c={pending:0,approved:0,rejected:0,all:all.length};all.forEach(t=>c[t.status]++);return c}
+function render(){
+ const c=counts(),tabs=$('#tabs');tabs.replaceChildren();
+ [['pending','Pending'],['approved','Approved'],['rejected','Rejected'],['all','All']].forEach(([k,l])=>{
+  const b=el('button',{type:'button',text:`${l} (${c[k]})`,'aria-pressed':String(filter===k)});b.onclick=()=>{filter=k;render()};tabs.append(b)});
+ const list=$('#list');list.replaceChildren();
+ const rows=all.filter(t=>filter==='all'||t.status===filter);
+ if(!rows.length)list.append(el('div',{class:'empty',text:filter==='pending'?'Nothing waiting for review.':'Nothing here yet.'}));
+ rows.forEach(t=>list.append(card(t)));
+ buildAdd();
+}
+
+function field(label,node){return el('label',{class:'f'},label,node)}
+function check(label,checked){const i=el('input',{type:'checkbox',checked:!!checked});return {i,node:el('label',{class:'ck'},i,el('span',{text:label}))}}
+
+function card(t){
+ const name=el('input',{type:'text',value:t.name,maxLength:80});
+ const role=el('input',{type:'text',value:t.role,maxLength:120});
+ const company=el('input',{type:'text',value:t.company,maxLength:120});
+ const rel=el('select');REL.forEach(r=>rel.append(el('option',{value:r,text:r||'(none)',selected:r===t.relationship})));
+ if(t.relationship&&!REL.includes(t.relationship))rel.append(el('option',{value:t.relationship,text:t.relationship,selected:true}));
+ const quote=el('textarea',{value:t.quote,maxLength:1200});
+ const li=el('input',{type:'url',value:t.linkedin,maxLength:300});
+ const src=el('input',{type:'text',value:t.source,maxLength:80,placeholder:'e.g. Recommendation on LinkedIn'});
+ const srcUrl=el('input',{type:'url',value:t.sourceUrl,maxLength:300});
+ const date=el('input',{type:'text',value:t.date,maxLength:40,placeholder:'e.g. April 2025'});
+ const order=el('input',{type:'number',value:t.order,min:-1000,max:1000});
+ const showLi=check('Show a link to their LinkedIn profile (they agreed)',t.consentLinkedin);
+ const share=check('Show a "Share on LinkedIn" link on this card',t.share);
+ const ver=check('I have confirmed this email address is theirs',t.emailVerified);
+ const msg=el('div',{class:'msg','aria-live':'polite'});
+ const top=el('div',{class:'top'},
+  el('div',null,el('strong',{text:t.name}),' ',el('span',{class:'badge '+t.status,text:t.status})),
+  el('span',{class:'meta',text:'Received '+(t.createdAt||'')+' UTC'}));
+ const meta=el('div',{class:'meta'},
+  'Email: ',t.email?el('a',{href:'mailto:'+encodeURIComponent(t.email).replace(/%40/g,'@'),text:t.email}):'none',
+  '  ·  Agreed to publish: '+(t.consentPublish?'yes':'no')+'  ·  LinkedIn link and sharing: '+(t.consentLinkedin?'yes':'no')+'  ·  Own words: '+(t.consentOwnWords?'yes':'no'));
+ function data(extra){return Object.assign({name:name.value,role:role.value,company:company.value,relationship:rel.value,quote:quote.value,linkedin:li.value,
+  source:src.value,sourceUrl:srcUrl.value,date:date.value,order:order.value,consentLinkedin:showLi.i.checked,share:share.i.checked,emailVerified:ver.i.checked},extra||{})}
+ async function save(extra,okText){
+  msg.textContent='Saving…';msg.className='msg';
+  try{await api('/api/admin/testimonials/'+t.id,{method:'PATCH',body:JSON.stringify(data(extra))});await load();}
+  catch(e){msg.textContent=e.message;msg.className='msg err';return}
+  say('#gmsg',okText||'Saved.','ok')}
+ const bSave=el('button',{type:'button',text:'Save changes'});bSave.onclick=()=>save(null,'Saved.');
+ const bApprove=el('button',{type:'button',class:'p',text:t.status==='approved'?'Approved':'Approve and publish'});bApprove.disabled=t.status==='approved';
+ bApprove.onclick=()=>save({status:'approved'},'Published. It now shows on the site.');
+ const bReject=el('button',{type:'button',text:t.status==='rejected'?'Rejected':'Reject'});bReject.disabled=t.status==='rejected';
+ bReject.onclick=()=>save({status:'rejected'},'Rejected. It will not appear on the site.');
+ const bHide=el('button',{type:'button',text:'Unpublish (back to pending)'});bHide.hidden=t.status!=='approved';
+ bHide.onclick=()=>save({status:'pending'},'Unpublished. It no longer shows on the site.');
+ const bDel=el('button',{type:'button',class:'d',text:'Delete permanently'});
+ bDel.onclick=async()=>{if(bDel.dataset.sure!=='1'){bDel.dataset.sure='1';bDel.textContent='Click again to delete for good';setTimeout(()=>{bDel.dataset.sure='';bDel.textContent='Delete permanently'},4000);return}
+  try{await api('/api/admin/testimonials/'+t.id,{method:'DELETE'});await load();say('#gmsg','Deleted.','ok')}catch(e){msg.textContent=e.message;msg.className='msg err'}};
+ return el('article',{class:'card'},top,meta,
+  el('div',{class:'grid'},field('Name',name),field('Role',role),field('Organisation',company),field('How we worked together',rel)),
+  field('Testimonial (edit only what they agreed to)',quote),
+  el('div',{class:'grid'},field('LinkedIn profile',li),field('Sort order (higher shows first)',order),field('Source label',src),field('Source link',srcUrl),field('Date shown',date)),
+  showLi.node,share.node,ver.node,
+  el('div',{class:'row'},bApprove,bSave,bReject,bHide,bDel),msg);
+}
+
+function buildAdd(){
+ const box=$('#addcard');if(box.dataset.built)return;box.dataset.built='1';
+ const name=el('input',{type:'text',maxLength:80}),role=el('input',{type:'text',maxLength:120}),company=el('input',{type:'text',maxLength:120});
+ const rel=el('select');REL.forEach(r=>rel.append(el('option',{value:r,text:r||'(none)'})));
+ const quote=el('textarea',{maxLength:1200}),src=el('input',{type:'text',maxLength:80,value:'Recommendation on LinkedIn'}),srcUrl=el('input',{type:'url',maxLength:300}),date=el('input',{type:'text',maxLength:40});
+ const msg=el('div',{class:'msg','aria-live':'polite'});
+ const b=el('button',{type:'button',class:'p',text:'Add and publish'});
+ b.onclick=async()=>{msg.textContent='Saving…';msg.className='msg';
+  try{await api('/api/admin/testimonials',{method:'POST',body:JSON.stringify({name:name.value,role:role.value,company:company.value,relationship:rel.value,quote:quote.value,source:src.value,sourceUrl:srcUrl.value,date:date.value,status:'approved',consentPublish:true,consentOwnWords:true})});
+   [name,role,company,quote,srcUrl,date].forEach(i=>i.value='');rel.value='';await load();say('#gmsg','Added and published.','ok')}
+  catch(e){msg.textContent=e.message;msg.className='msg err'}};
+ box.append(el('p',{class:'meta',text:'Only add what is already public (like a LinkedIn recommendation on your profile) or what the person sent you with permission.'}),
+  el('div',{class:'grid'},field('Name',name),field('Role',role),field('Organisation',company),field('How we worked together',rel)),
+  field('Their words, exactly as written',quote),
+  el('div',{class:'grid'},field('Source label',src),field('Source link (LinkedIn address)',srcUrl),field('Date shown',date)),b,msg);
+}
+
+(async()=>{try{await api('/api/admin/session');await load();showApp()}catch(e){showLogin()}})();
+</script>
+</body>
+</html>

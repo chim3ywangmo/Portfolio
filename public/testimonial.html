@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a testimonial · Chimi Wangmo</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Roboto:wght@400;500&family=Fira+Mono&display=swap">
+<style>
+:root{--bg:#FFFFFF;--bg2:#F8FAFC;--chip:#F1F5F9;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--teal:#3F8A79;--btn:#0F172A;--btn-ink:#F8FAFC;--err:#B42318;
+ --d:"Bitter",Georgia,"Times New Roman",serif;--b:"Roboto",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--m:"Fira Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1120;--bg2:#111A2E;--chip:#1E293B;--ink:#E2E8F0;--mut:#94A3B8;--line:#1E293B;--teal:#5CC9B0;--btn:#E2E8F0;--btn-ink:#0F172A;--err:#F97066;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1120;--bg2:#111A2E;--chip:#1E293B;--ink:#E2E8F0;--mut:#94A3B8;--line:#1E293B;--teal:#5CC9B0;--btn:#E2E8F0;--btn-ink:#0F172A;--err:#F97066;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--b);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.w{max-width:720px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.mark{font:700 18px var(--d);text-decoration:none}
+header a.back{font-size:14px;color:var(--mut);text-decoration:none}
+h1{font:700 clamp(32px,6vw,48px)/1.15 var(--d);margin:34px 0 14px;text-wrap:balance}
+.lab{display:inline-block;font:400 15px/1.5 var(--m);color:var(--teal);background:var(--chip);border-radius:3px;padding:2px 8px}
+.intro{color:var(--mut);font-size:17px;max-width:56ch;margin:0 0 8px}
+.hint{font-size:14.5px;color:var(--mut);margin:0 0 30px}
+form{display:grid;gap:20px;margin-bottom:64px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+label.f{display:grid;gap:6px;font:500 14px var(--b)}
+label.f small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;font:400 16px/1.5 var(--b);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 13px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{min-height:190px;resize:vertical}
+.cnt{font:400 12.5px var(--m);color:var(--mut);text-align:right}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0;display:grid;gap:14px;background:var(--bg2)}
+legend{font:500 13px var(--m);color:var(--teal);padding:0 8px}
+.ck{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:14.5px;line-height:1.55;cursor:pointer}
+.ck input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--teal)}
+.ck em{font-style:normal;color:var(--mut)}
+.btn{justify-self:start;height:46px;padding:0 24px;border:0;border-radius:5px;background:var(--btn);color:var(--btn-ink);font:500 15px var(--d);cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}
+.st{min-height:1.5em;font-size:14.5px;color:var(--mut)}
+.st.err{color:var(--err)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.done{display:none;border:1px solid var(--line);border-radius:8px;padding:34px;background:var(--bg2);margin-bottom:64px}
+.done h2{font:700 28px var(--d);margin:0 0 10px}
+.done p{margin:0;color:var(--mut)}
+.sent form{display:none}.sent .done{display:block}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:13.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="mark" href="./">Chimi Wangmo</a><a class="back" href="./">Back to the portfolio</a></div></header>
+<main class="w" id="main">
+ <span class="lab">testimonial</span>
+ <h1>A few words about working together</h1>
+ <p class="intro">Thank you for taking a minute. A short, honest note about what we did together is plenty.</p>
+ <p class="hint">Some things to think about: what we worked on, what stood out, and what someone considering working with me should know.</p>
+ <div class="done" id="done" role="status"><h2>Thank you.</h2><p>I will read it personally. Before anything is published I will confirm with you by email, and I will only show what you agreed to below.</p></div>
+ <form id="tf" novalidate>
+  <div class="row">
+   <label class="f">Your name<input type="text" id="name" autocomplete="name" required></label>
+   <label class="f">Your role<input type="text" id="role" autocomplete="organization-title" placeholder="e.g. Professor, Product Owner" required></label>
+  </div>
+  <div class="row">
+   <label class="f">Organisation <small>(optional)</small><input type="text" id="org" autocomplete="organization"></label>
+   <label class="f">How we worked together<select id="rel" required>
+     <option value="">Choose one</option><option>Colleague</option><option>Manager or supervisor</option><option>Student or mentee</option><option>Collaborator</option><option>Stakeholder or user</option><option>Other</option></select></label>
+  </div>
+  <label class="f">Your testimonial<textarea id="quote" maxlength="1200" required placeholder="In your own words."></textarea><span class="cnt" id="cnt">0 / 1200</span></label>
+  <div class="row">
+   <label class="f">Your email <small>(private, only to confirm it is you)</small><input type="email" id="email" autocomplete="email" required></label>
+   <label class="f">LinkedIn profile <small>(optional)</small><input type="url" id="li" placeholder="https://www.linkedin.com/in/…" autocomplete="url"></label>
+  </div>
+  <input class="hp" type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <fieldset>
+   <legend>your permissions</legend>
+   <label class="ck"><input type="checkbox" id="c1"><span>I agree that Chimi may publish this testimonial on her website with my name, role and organisation. <em>Required</em></span></label>
+   <label class="ck"><input type="checkbox" id="c2"><span>I agree that my name may link to my LinkedIn profile, and that the testimonial may be shared on LinkedIn. <em>Optional</em></span></label>
+   <label class="ck"><input type="checkbox" id="c3"><span>These are my own words, and I have worked with Chimi as described. <em>Required</em></span></label>
+   <span class="hint" style="margin:0">Your email is used only to confirm this testimonial and is never published. You can ask me to edit or remove it at any time.</span>
+  </fieldset>
+  <button class="btn" id="go" type="submit">Send testimonial</button>
+  <div class="st" id="st" aria-live="polite"></div>
+ </form>
+</main>
+<div class="w"><footer>© 2026 Chimi Wangmo</footer></div>
+<script>
+const MAILKEY='48c03372-2745-4596-bd52-ba08eefa0e64';
+const $=id=>document.getElementById(id);
+const q=$('quote');q.addEventListener('input',()=>{$('cnt').textContent=q.value.length+' / 1200'});
+const say=(t,e)=>{const s=$('st');s.textContent=t;s.className='st'+(e?' err':'')};
+$('tf').addEventListener('submit',async ev=>{ev.preventDefault();
+ if($('botcheck').checked)return;
+ const v=id=>$(id).value.trim();
+ if(!v('name')||!v('role')||!$('rel').value)return say('Please add your name, role and how we worked together.',1);
+ if(v('quote').length<40)return say('Please write at least a couple of sentences.',1);
+ if(!/^\S+@\S+\.\S+$/.test(v('email')))return say('Please enter a valid email address.',1);
+ if(v('li')&&!/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//i.test(v('li')))return say('The LinkedIn link should start with https://www.linkedin.com/',1);
+ if(!$('c1').checked||!$('c3').checked)return say('Please tick the two required permissions.',1);
+ $('go').disabled=true;say('Sending…');
+ const yn=id=>$(id).checked?'YES':'no';
+ const msg=['TESTIMONIAL SUBMISSION','','Name: '+v('name'),'Role: '+v('role'),'Organisation: '+(v('org')||'-'),'Relationship: '+$('rel').value,'LinkedIn: '+(v('li')||'-'),'','Testimonial:',v('quote'),'','Consents',
+  '1 Publish on website with name and role: '+yn('c1'),'2 LinkedIn link and sharing: '+yn('c2'),'3 Own words, worked together: '+yn('c3'),'Submitted: '+new Date().toISOString(),'','Review and publish it at /admin on your site. Email NOT yet confirmed: reply to the sender to confirm before publishing.'].join('\n');
+ const payload={name:v('name'),role:v('role'),company:v('org'),relationship:$('rel').value,quote:v('quote'),email:v('email'),linkedin:v('li'),
+  consentPublish:$('c1').checked,consentLinkedin:$('c2').checked,consentOwnWords:$('c3').checked,botcheck:$('botcheck').checked};
+ const notify=()=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  body:JSON.stringify({access_key:MAILKEY,subject:'Testimonial from '+v('name'),from_name:'Portfolio testimonials',name:v('name'),email:v('email'),replyto:v('email'),message:msg})}).then(r=>r.json()).then(j=>!!j.success).catch(()=>false);
+ let stored=false;
+ try{
+  const r=await fetch('/api/testimonials',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(r.ok){stored=true}
+  else if(r.status>=400&&r.status<500&&r.status!==404){let m='That did not go through.';try{m=(await r.json()).error||m}catch(_){}$('go').disabled=false;return say(m,1)}
+ }catch(e){}
+ const mailed=await notify();
+ if(stored||mailed){document.body.classList.add('sent');window.scrollTo({top:0,behavior:'smooth'})}
+ else{$('go').disabled=false;say('That did not go through. Please try again in a moment.',1)}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Chimi Wangmo Portfolio</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Chimi Wangmo, computer scientist with a PhD in graph search. Software, data systems, web applications, analytics and teaching.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Roboto:wght@400;500&family=Fira+Mono&display=swap">
+<style>
+/* Layout: white page, centred hero over a live particle network, slab-serif headings, teal code chips for labels, navy rectangular buttons. Colour beyond teal lives only in the charts. */
+:root{
+  --bg:#FFFFFF;--bg2:#F8FAFC;--chip:#F1F5F9;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--teal:#3F8A79;--net:#888888;
+  --btn:#0F172A;--btn-ink:#F8FAFC;--link:#0F172A;
+  --c1:#3F8A79;--c2:#4F7FD9;--c3:#C65D93;--c4:#C98A1E;
+  --d:"Bitter",Georgia,"Times New Roman",serif;--b:"Roboto",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--m:"Fira Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1120;--bg2:#111A2E;--chip:#1E293B;--ink:#E2E8F0;--mut:#94A3B8;--line:#1E293B;--teal:#5CC9B0;--net:#94A3B8;
+  --btn:#E2E8F0;--btn-ink:#0F172A;--link:#E2E8F0;
+  --c1:#5CC9B0;--c2:#86A8F2;--c3:#E58BB7;--c4:#EDBB5A;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1120;--bg2:#111A2E;--chip:#1E293B;--ink:#E2E8F0;--mut:#94A3B8;--line:#1E293B;--teal:#5CC9B0;--net:#94A3B8;
+  --btn:#E2E8F0;--btn-ink:#0F172A;--link:#E2E8F0;
+  --c1:#5CC9B0;--c2:#86A8F2;--c3:#E58BB7;--c4:#EDBB5A;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--b);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.w{max-width:1072px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--d);font-weight:700;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.2}
+h2{font-size:30px;line-height:1.2;letter-spacing:.75px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;line-height:1.35}
+.lab{display:inline-block;font:400 15px/1.5 var(--m);color:var(--teal);background:var(--chip);border-radius:3px;padding:2px 8px;margin:0 0 14px;min-height:1.5em;white-space:pre}
+.lab::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--teal);margin-left:2px;vertical-align:-.18em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:74ch;margin:22px 0 0;font-size:17px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;padding-block:14px}
+.mark{font:700 18px var(--d);color:inherit;text-decoration:none}
+.top nav{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}
+.top nav a{color:var(--mut);text-decoration:none;font-size:14px;letter-spacing:.09em;text-transform:uppercase}
+.top nav a:hover{color:var(--ink)}
+.top nav a.btn{color:var(--btn-ink);text-transform:none;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 17px;border-radius:5px;text-decoration:none;font:500 14.5px var(--d);border:0;color:var(--ink);background:var(--chip);cursor:pointer}
+.btn:hover{filter:brightness(.96)}
+.btn.p{background:var(--btn);color:var(--btn-ink)}
+.btn.p:hover{filter:none;opacity:.9}
+
+.hero{position:relative;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hin{position:relative;text-align:center;padding-block:76px 40px}
+.hl{display:inline-block;text-align:left}
+.hl h1{text-align:center;max-width:18ch}
+.sub{font-size:17px;line-height:1.9;max-width:58ch;margin:26px auto 30px}
+.cta{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.hin .cta{justify-content:center}
+.stats{list-style:none;margin:38px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;color:var(--mut);font-size:16px}
+.stats b{font:500 17px var(--b);color:var(--ink);font-variant-numeric:tabular-nums;margin-right:5px}
+.down{display:inline-block;margin-top:56px;color:var(--ink)}
+.down svg{display:block}
+.hnote{font-size:13px;color:var(--mut);margin:26px auto 0;max-width:60ch}
+
+main{display:flex;flex-direction:column}
+.sec{padding-block:88px}
+/* Testimonials: hidden until testimonials.json has approved entries */
+#testimonials[hidden]{display:none}
+.tq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:34px}
+.tq figure{position:relative;margin:0;display:flex;flex-direction:column;gap:22px;border:1px solid var(--line);border-radius:10px;padding:34px 30px 26px;background:linear-gradient(180deg,var(--bg2),var(--bg) 70%);overflow:hidden}
+.tq figure::before{content:"\201C";position:absolute;top:-6px;right:20px;font:700 120px/1 var(--d);color:var(--teal);opacity:.16;pointer-events:none}
+.tq blockquote{position:relative;margin:0;padding-right:44px;font:500 20px/1.6 var(--d);color:var(--ink);text-wrap:pretty}
+.tq.one{grid-template-columns:minmax(0,820px)}
+.tq.one blockquote{font-size:clamp(22px,2.6vw,28px);line-height:1.5}
+.tq figcaption{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--mut)}
+.tq .av{grid-row:span 2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--bg);font:700 16px var(--d);letter-spacing:.5px}
+.tq figcaption b{color:var(--ink);font:700 16px var(--d)}
+.tq .rl{grid-column:2}
+.tq .src{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;font-size:13px}
+.tq .src span{font:400 12.5px var(--m);color:var(--teal);background:var(--chip);border-radius:3px;padding:2px 8px}
+.tq .src a{color:var(--teal)}
+.tlink{margin:18px 0 0;font-size:14.5px;color:var(--mut)}
+.tlink a{color:var(--ink)}
+.tnote{margin:26px 0 0;font-size:14px;color:var(--mut)}
+
+#help{order:1}#work{order:2}#about{order:3}#research{order:5}
+.acc{margin-top:34px;counter-reset:s;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line);padding:17px 0}
+.acc summary{font:700 18.5px/1.3 var(--d);cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+.acc summary::before{counter-increment:s;content:"0" counter(s);font:400 13px var(--m);color:var(--teal)}
+.acc summary::after{content:"Read more";margin-left:auto;flex:none;font:500 13px var(--d);background:var(--chip);border-radius:5px;padding:6px 12px}
+.acc details[open] summary::after{content:"Close"}
+.acc details p{margin:12px 0 4px 38px;max-width:72ch;color:var(--mut)}
+.acc details p b{color:var(--ink);font-weight:500}
+
+/* Hero extras and always-visible core competencies */
+.avail{display:block;text-align:center;max-width:46ch;margin:-6px auto 26px;font:400 14px/1.6 var(--m);color:var(--teal)}
+.avail::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:9px;vertical-align:.08em}
+.creds{margin:18px auto 0;max-width:100ch;text-align:center;font-size:14px;line-height:1.8;color:var(--mut)}
+.creds span{display:inline-block}
+.creds span+span::before{content:"·";margin:0 9px}
+@media(max-width:760px){.creds span{display:block}.creds span+span::before{content:none}}
+.stack{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:30px}
+.stack span{font:500 14px var(--b);background:var(--chip);border-radius:5px;padding:6px 12px}
+.stack .k{font:400 13px var(--m);color:var(--teal);background:none;padding:6px 6px 6px 0}
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:30px;counter-reset:c}
+.comp article{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:8px;padding:24px 24px 22px;background:var(--bg)}
+.comp article::before{counter-increment:c;content:"0" counter(c);font:400 13px var(--m);color:var(--teal)}
+.comp h3{font-size:18.5px}
+.comp p{margin:0;color:var(--mut);font-size:15.5px}
+.comp .res{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);font-size:14.5px;line-height:1.55}
+.comp .res b{display:block;font:400 12.5px var(--m);color:var(--teal);margin-bottom:3px}
+@supports (grid-template-rows:subgrid){
+ .comp{row-gap:0}
+ .comp article{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:0;margin-bottom:22px}
+ .comp article>*{margin:0}
+ .comp article::before{margin-bottom:12px}
+ .comp article h3{margin-bottom:12px}
+ .comp article p{margin-bottom:16px}
+ .comp .res{margin:0;padding-top:14px}
+}
+
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 14px}
+.filt button{display:inline-flex;align-items:center;gap:8px;height:36px;font:500 13.5px var(--d);border:0;background:var(--chip);color:var(--ink);border-radius:5px;padding:0 13px;cursor:pointer}
+.filt button i,.chips button i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.filt button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.gwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}
+.gs{overflow-x:auto}
+#g{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+#g .ring{fill:none;stroke:var(--line)}
+#g .arc{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .2s}
+#g .lk{fill:none;stroke-width:1.1;opacity:.34;transition:opacity .2s}
+#g .lk.on{opacity:1;stroke-width:1.7}
+#g .lk.dim{opacity:.05}
+#g g{cursor:pointer;transition:opacity .2s}
+#g text{font:400 12.5px var(--b);fill:var(--ink)}
+#g .sn text{fill:var(--mut)}
+#g g:hover text{fill:var(--ink)}
+#g .dim{opacity:.2}
+#g g:focus-visible{outline:none}
+#g g:focus-visible .dot{stroke:var(--ink);stroke-width:2.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:400 13.5px var(--b);border:0;background:var(--chip);color:var(--ink);border-radius:5px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chips button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.info{min-width:0;min-height:27em;align-self:center;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:24px}
+.info h3{font-size:21px}
+.info small,.tinfo small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.info p{margin:8px 0 12px;font-size:15px;line-height:1.6;color:var(--mut)}
+.info p.res{color:var(--ink);font:500 16px/1.5 var(--b)}
+.pd{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.pd h4{font-size:19px;line-height:1.3}
+.info .tech button{font:400 12px var(--m);padding:3px 9px;color:var(--teal)}
+.more{margin-top:40px}
+#work .more{margin-top:28px}
+.more>summary{display:inline-flex;align-items:center;gap:10px;height:42px;cursor:pointer;list-style:none;font:500 14.5px var(--d);background:var(--chip);border-radius:5px;padding:0 17px}
+.more>summary::after{content:"+";font:400 18px/1 var(--m);color:var(--mut)}
+.more[open]>summary::after{content:"\2212"}
+.more[open]>summary{margin-bottom:28px}
+.more h3.sh{margin-top:40px}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 44px}
+.kit h3{font:400 13px var(--m);color:var(--teal);margin-bottom:6px}
+.kit p{margin:0;font-size:15.5px}
+
+.story{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:start;margin-top:36px}
+.ph{max-width:300px}
+.ph img{display:block;width:100%;height:auto;border-radius:4px}
+.story h4.q{margin:24px 0 6px;font:400 13px var(--m);letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.story h4.q:first-child{margin-top:0}
+.story p{margin:0 0 16px;max-width:66ch}
+h3.sh{font-size:21px;margin:72px 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 44px;padding:20px 0;border-top:1px solid var(--line)}
+.row small{display:block;color:var(--mut);font:400 14px var(--b);margin-top:4px}
+.row p{margin:0;max-width:68ch;color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 18px;margin-top:22px}
+.gal figure{margin:0;min-width:0}
+.gal img{display:block;width:100%;height:auto;object-fit:cover;border-radius:4px}
+.g-a{grid-column:span 4}.g-b{grid-column:span 2}.g-c{grid-column:span 2}
+.g-a img{aspect-ratio:3/2;object-position:50% 60%}.g-b img{aspect-ratio:3/4.12;object-position:50% 100%}.g-c img{aspect-ratio:4/3}
+.gal figcaption{font-size:13.5px;line-height:1.5;color:var(--mut);margin-top:9px}
+.tlw{overflow-x:auto;margin-top:26px}
+#tl{display:block;width:100%;height:auto;min-width:860px}
+#tl .tg{stroke:var(--line)}
+#tl .ty{font:400 12px var(--m);fill:var(--mut)}
+#tl .tn{font:400 12.5px var(--b);fill:var(--mut)}
+#tl .tb{font:500 12.5px var(--b);fill:var(--ink)}
+#tl .ti{cursor:pointer;opacity:.7;transition:opacity .15s}
+#tl .ti.on,#tl .ti:hover{opacity:1}
+#tl .ti.on rect,#tl .ti.on .td{stroke:var(--ink);stroke-width:2}
+#tl .ti:focus-visible{outline:none}
+.tinfo{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin-top:10px;min-height:7.2em;max-width:680px}
+.tinfo p{margin:8px 0 0;color:var(--mut);font-size:15px}
+
+.pubs{margin-top:30px;border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pub>span{font:400 13px/2.1 var(--m);color:var(--teal)}
+.pub a{color:var(--ink);font:700 17.5px/1.4 var(--d);text-decoration:none}
+.pub a:hover{text-decoration:underline}
+.pub div span{display:block;color:var(--mut);font-size:14.5px;margin-top:4px}
+
+.end .sec{padding-bottom:64px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:34px 0 0;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:26px 28px}
+.mail a.addr{font:700 clamp(22px,3.4vw,36px)/1.2 var(--d);color:var(--ink);overflow-wrap:anywhere;user-select:all;margin-right:auto}
+footer{padding-block:24px;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line)}
+
+/* Contact: two columns on wide screens, with an iPhone-Mail-style compose sheet in the site's own colours */
+:root{--i-red:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--i-red:#FF8A80}}
+:root[data-theme="dark"]{--i-red:#FF8A80}
+.cgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"lead form" "aux form";grid-template-rows:auto 1fr;gap:0 48px;align-items:start;margin-top:22px}
+.c-lead{grid-area:lead}.c-aux{grid-area:aux}
+.c-lead .lead{margin:0;max-width:none}
+.c-aux .mail{margin-top:24px;padding:20px 22px}
+.c-aux .mail a.addr{font-size:clamp(18px,2.2vw,24px)}
+.c-aux .cta{margin-top:16px}
+.ios{grid-area:form;position:relative;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--b);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px rgba(15,23,42,.10);overflow:hidden}
+:root[data-theme="dark"] .ios{box-shadow:0 14px 40px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ios{box-shadow:0 14px 40px rgba(0,0,0,.45)}}
+.ios-head{background:var(--bg2);border-bottom:1px solid var(--line)}
+.ios-grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+.ios-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 12px 10px 14px}
+.ios-bar .cancel{justify-self:start;background:none;border:0;color:var(--mut);font:500 15px var(--b);padding:8px 2px;cursor:pointer}
+.ios-bar .cancel:hover{color:var(--ink)}
+.ios-title{font:700 16px var(--d);letter-spacing:.2px}
+.ios-r{justify-self:end;display:flex;align-items:center;gap:8px}
+.ios-size,.ios-send{width:34px;height:34px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.ios-size{background:none;color:var(--mut)}
+.ios-size:hover{background:var(--chip);color:var(--ink)}
+.ios-size svg,.ios-send svg{width:17px;height:17px}
+.ios-size .i-col{display:none}
+.cgrid.big .ios-size .i-exp{display:none}
+.cgrid.big .ios-size .i-col{display:block}
+.ios-send{background:var(--btn);color:var(--btn-ink)}
+.ios-send:disabled{background:var(--chip);color:var(--mut);cursor:default}
+.ios-row{display:flex;align-items:center;gap:10px;padding:0 18px;min-height:48px;border-bottom:1px solid var(--line)}
+.ios-row:focus-within{background:var(--bg2)}
+.ios-row label{color:var(--mut);flex:none;font-size:15px}
+.ios-row input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;caret-color:var(--teal);padding:11px 0}
+.ios-row input::placeholder{color:var(--mut);opacity:.6}
+.ios-chip{background:var(--chip);color:var(--teal);border-radius:14px;padding:2px 12px;font-size:15px;font-weight:500}
+.ios textarea{display:block;width:100%;min-height:190px;border:0;outline:0;resize:vertical;background:none;color:var(--ink);font:inherit;line-height:1.6;caret-color:var(--teal);padding:16px 18px 6px}
+.cgrid.big .ios textarea{min-height:380px}
+.ios-sig{padding:0 18px 18px;color:var(--mut);font-size:15px}
+.ios-status{padding:0 18px 16px;font-size:14px;line-height:1.5;color:var(--mut)}
+.ios-status:empty{display:none}
+.ios-status.err{color:var(--i-red)}
+.ios button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ios-done{display:none;text-align:center;padding:64px 24px 58px}
+.ios.sent form{display:none}
+.ios.sent .ios-done{display:block}
+.ios-ok{width:56px;height:56px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;margin:0 auto 18px}
+.ios-ok svg{width:26px;height:26px}
+.ios-done h3{font-size:21px}
+.ios-done p{margin:6px 0 20px;color:var(--mut)}
+.ios-again{background:var(--chip);border:0;border-radius:5px;color:var(--ink);font:500 14.5px var(--d);height:40px;padding:0 17px;cursor:pointer}
+.cgrid.big{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "form" "aux";grid-template-rows:auto;gap:22px 0}
+@media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "form" "aux";grid-template-rows:auto;gap:22px 0}}
+@media (max-width:480px){.ios-row{padding:0 14px}.ios textarea{padding:14px 14px 6px}.ios-sig,.ios-status{padding-left:14px;padding-right:14px}}
+@media (prefers-reduced-motion:no-preference){.ios.sent .ios-ok{animation:pop .35s ease-out both}@keyframes pop{from{transform:scale(.6);opacity:0}}}
+
+@media (max-width:900px){
+  .story,.gwrap{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .sec{padding-block:60px}
+  .hin{padding-block:48px 30px}
+  .ph{max-width:200px}
+  .story{gap:28px}
+  h3.sh{margin-top:52px}
+  .acc details p{margin-left:0}
+  .acc summary::after{content:"+";background:none;padding:0;font:400 20px var(--m);color:var(--mut)}
+  .acc details[open] summary::after{content:"\2212"}
+  .info{min-height:0}
+  .gwrap{gap:18px}
+  .gal{grid-template-columns:minmax(0,1fr)}.g-a,.g-b,.g-c{grid-column:auto}.g-b img{aspect-ratio:1/1}
+  .top nav a:not(.btn){display:none}
+}
+@media (max-width:600px){#g{min-width:540px}}
+@media (prefers-reduced-motion:no-preference){
+  #g .lk{animation:draw .7s ease-out both}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.lab::after{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w"><a class="mark" href="#top">Chimi Wangmo</a>
+ <nav aria-label="Sections"><a href="#help">Focus</a><a href="#work">Work</a><a href="#about">About</a><a href="#research">Research</a><a class="btn p" href="#contact">Contact</a></nav></div></header>
+<div class="hero" id="top">
+ <canvas id="net" aria-hidden="true"></canvas>
+ <div class="w hin">
+  <div class="hl"><span class="lab">Hello, I’m Chimi</span>
+  <h1>I turn complex data into reliable software.</h1></div>
+  <p class="sub">Research Software Engineer at GESIS, with a PhD in computer science. I take a problem from the first conversation with the people who have it to a system they can rely on, across Java and Spring back ends, graph databases, retrieval and data pipelines. I have led a team of 25+.</p>
+  <div class="cta"><a class="btn p" href="#contact">Get in touch</a><a class="btn" href="#work">See my work</a></div>
+  <ul class="stats"><li><b data-n="85" data-s="%">85%</b>less index memory</li><li><b data-n="2" data-s="×">2×</b>faster data access</li><li><b data-n="25" data-s="+">25+</b>people led</li><li><b data-n="4" data-s="+">4+</b>systems shipped</li></ul>
+  <p class="creds"><span>PhD in computer science, Goethe University Frankfurt, 2026</span><span>5 papers</span><span>6 grants and fellowships</span><span>150+ students taught</span></p>
+  <a class="down" href="#help" aria-label="Go to what I work on"><svg width="66" height="18" viewBox="0 0 66 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3 33 15 64 3"/></svg></a>
+  <p class="hnote">The shaded triangles are graph motifs, a subject of my PhD. Move over the network to push it, or click to add points.</p>
+ </div>
+</div>
+
+<main>
+<section id="help" class="sec"><div class="w">
+ <span class="lab">focus</span><h2>What I work on</h2>
+ <p class="lead">From biological graphs to survey research, energy and education, the domains change and the tools stay close to the same. Open a row for the detail.</p>
+ <div class="stack" aria-label="Core stack"><span>Java</span><span>Spring Boot</span><span>Angular</span><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>Neo4j</span><span>Cypher</span><span>RDF and SPARQL</span><span>REST APIs</span><span>Docker</span><span>CI/CD</span><span>C++</span><span>Linux</span></div>
+ <div class="acc">
+ <details open><summary>Back ends and web applications</summary><p>Layered, well-tested applications from database to interface. Today that is Java with Spring Boot and Angular at GESIS, earlier PHP with Laravel, React and Node.js. Login and roles, REST APIs, schema migrations, code-quality gates and tests at three levels. <b>Example: ScaleRep.</b></p></details>
+ <details><summary>Data engineering and pipelines</summary><p>Pipelines for messy, multilingual data and integration across PostgreSQL, MySQL, Neo4j, MongoDB and Cassandra, plus models and dashboards with Python, pandas, scikit-learn and Power BI. At GESIS, <b>MetaBridge</b> brings questionnaires from ESS, PIAAC, PISA and EVS into one place and keeps the link to the original wording.</p></details>
+ <details><summary>Graph databases, retrieval and AI</summary><p>Modelling connected data, choosing and tuning graph databases, and retrieving from them at scale: Neo4j and Cypher, RDF and SPARQL, ontology data such as the Gene Ontology, and NetworkX. This is the retrieval layer that GraphRAG, knowledge grounding and hybrid retrieval depend on, along with the pipelines that keep sources clean and linked. I built it for research systems rather than LLM products, and it carries over directly. <b>From my PhD:</b> my own indexes and search algorithms in Java and C++ cut index memory by 85%, and a retrieval system I built across several databases made data access about twice as fast. <b>Examples: SubTempora, SuMExplorer.</b></p></details>
+ <details><summary>Requirements, design and communication</summary><p>I start with the people who will use the system. At GESIS I gathered requirements from researchers, turned them into a design for the application and its interface, and kept stakeholders informed through to release. I present the results to the community, with a talk on ScaleRep at EDDI 2026.</p></details>
+ <details><summary>Leading teams and programmes</summary><p>I led a team of more than 25 people as programme leader, launched a bachelor programme and ran two rounds of digital literacy training in Bhutan. I work in Scrum teams with Jira and Confluence, mentor master’s and bachelor’s students, and hand projects over with training and documentation.</p></details>
+ <details><summary>Infrastructure, networks and security</summary><p>I started as a system administrator and hold a master’s in computer networks. Linux and Windows servers, Docker, CI/CD with GitHub Actions and GitLab CI, Keycloak, and network design training through the APRICOT fellowship.</p></details>
+ <details><summary>Research and open science</summary><p>Five publications with open implementations on graph search and subgraph mining, from a PhD at Goethe University Frankfurt (2026). At GESIS I work on FAIR research data: ScaleRep makes survey response scales available to researchers and supports DDI integration. I have taught more than 150 students and held six grants and fellowships.</p></details>
+ </div>
+</div></section>
+
+<section id="work" class="sec"><div class="w">
+ <span class="lab">portfolio</span><h2>Selected work</h2>
+ <p class="lead">Projects sit on the left of the ring and the tools they use on the right. Pick an area or a project to read about it.</p>
+ <div class="filt" id="filt"></div>
+ <div class="gwrap">
+  <div class="gs"><svg id="g" viewBox="-312 -312 624 624" role="img" aria-label="Interactive graph of my projects and the technologies they use, grouped into four areas"></svg></div>
+  <div class="info" id="q" aria-live="polite"></div>
+ </div>
+ <details class="more" id="tools"><summary>See the full toolbox</summary>
+ <div class="kit">
+  <div><h3>Graphs and knowledge graphs</h3><p>Neo4j and Cypher, RDF and SPARQL, ontologies (Gene Ontology), NetworkX, graph modelling, graph search and retrieval, subgraph search and mining, graph indexing, graph classification, graph visualisation</p></div>
+  <div><h3>Research data and metadata</h3><p>FAIR principles, DDI integration, research data infrastructure, metadata integration, data harmonisation, survey data (ESS, PIAAC, PISA, EVS), findability and reuse, ETL pipelines</p></div>
+  <div><h3>Leadership and communication</h3><p>Programme leadership, requirements gathering, stakeholder communication, mentoring, lecturing and conference talks, Scrum, Kanban, Jira, Confluence</p></div>
+  <div><h3>Languages</h3><p>Java, Python, C++, C, PHP, SQL, R, Bash, TypeScript and JavaScript</p></div>
+  <div><h3>Java ecosystem</h3><p>Spring Boot, Spring Data JPA, Hibernate, Maven, Liquibase, REST APIs, OpenAPI, Swing</p></div>
+  <div><h3>Testing and quality</h3><p>JUnit, Mockito, Testcontainers, end-to-end tests, SonarQube</p></div>
+  <div><h3>Architecture and design</h3><p>Hexagonal architecture, clean architecture, design patterns, domain modelling, interface design</p></div>
+  <div><h3>Databases</h3><p>PostgreSQL, MySQL, Neo4j, MongoDB, Cassandra</p></div>
+  <div><h3>Delivery</h3><p>Git, GitHub Actions, GitLab CI, Docker, Docker Compose, Linux</p></div>
+  <div><h3>Web</h3><p>Angular, React, Laravel, HTML, CSS, Node.js</p></div>
+  <div><h3>Security and networks</h3><p>Keycloak, server hardening on Linux and Windows, TCP/IP, CCNA Routing and Switching coursework</p></div>
+  <div><h3>Data and machine learning</h3><p>NetworkX, pandas, scikit-learn, PySpark, Power BI and DAX, Slurm and HPC basics</p></div>
+ </div>
+ </details>
+</div></section>
+
+<section id="about" class="sec"><div class="w">
+ <span class="lab">about</span><h2>My story</h2>
+ <div class="story">
+  <div class="ph"><img src="assets/portrait.webp" alt="Portrait of Chimi Wangmo" width="520" height="520" loading="lazy" decoding="async"></div>
+  <div>
+   <h4 class="q">Where I’m from</h4>
+   <p>Samtse, on the southern edge of Bhutan, where summers are hot enough to be a personality. The first thing that grabbed me was the white box on my uncle’s desk, shortly followed by my first computer lessons, across the border in India, in the back of an old Gypsy jeep, with Indian snacks for the road.</p>
+   <h4 class="q">What I used to do</h4>
+   <p>I never really left that desk. By my bachelor’s final project I was signing email with faces. My first job was switching on Bhutan’s first law school, founded by royal charter with Her Royal Highness Princess Sonam Dechan Wangchuck as its founding president, where everyone expected the servers, networks and backups to just work. A scholarship then took me to Bulgaria, and I came home on purpose, because I wanted a hand in how Bhutan teaches computing. I helped students win fellowships and get hooked on technology and data, in a country where the internet costs so much that every download has to earn its place. Then came Frankfurt, where the internet stopped being a luxury, and a PhD teaching computers to find a needle in a haystack the size of a small country. It was a long way from Samtse, and the snacks were good the whole way.</p>
+   <h4 class="q">What I do now</h4>
+   <p>These days, at GESIS, I get to ask researchers the most useful question in software, what do you actually need, and then I design it and build it. It is the same job as that first one in Thimphu: making sure the thing works for the people who depend on it.</p>
+   <h4 class="q">What I’m looking for</h4>
+   <p>Hard problems and good people. I’m as happy leading a team as I am being part of one. I also think complex data deserves better connections. I’m building some.</p>
+  </div>
+ </div>
+
+ <h3 class="sh">The route so far</h3>
+ <div class="tlw"><svg id="tl" viewBox="0 0 1000 280" role="img" aria-label="Timeline from 2010 to 2026 with four rows: study, work, awards and visits, papers and talks"></svg></div>
+ <div class="tinfo" id="ti" aria-live="polite"></div>
+
+ <h3 class="sh">Along the way</h3>
+ <div class="gal">
+  <figure class="g-a"><img src="assets/apiga-2018.webp" alt="Group photo of participants in front of the Asia Pacific Internet Governance Academy 2018 banner" width="1100" height="733" loading="lazy" decoding="async"><figcaption>Asia Pacific Internet Governance Academy, Gwangju, 2018. I attended on an APIGA fellowship.</figcaption></figure>
+  <figure class="g-b"><img src="assets/cologne-2018.webp" alt="Two people standing in front of Cologne Cathedral" width="700" height="700" loading="lazy" decoding="async"><figcaption>With my master’s supervisor at Cologne Cathedral, 2018.</figcaption></figure>
+  <figure class="g-c"><img src="assets/chulalongkorn-meeting-2019.webp" alt="Researchers around a meeting table taking a group selfie" width="800" height="599" loading="lazy" decoding="async"><figcaption>Research visit to Chulalongkorn University, Bangkok, 2019, on an OF@TEIN+ scholarship.</figcaption></figure>
+  <figure class="g-c"><img src="assets/chulalongkorn-seminar-2019.webp" alt="A seminar room with people at laptops and a presentation on screen" width="800" height="600" loading="lazy" decoding="async"><figcaption>Lecturing on the Neo4j graph database at Chulalongkorn University, 2019.</figcaption></figure>
+  <figure class="g-c"><img src="assets/goettingen-2018.webp" alt="Seven people at a round restaurant table" width="800" height="600" loading="lazy" decoding="async"><figcaption>Guest lecturer visit to the University of Göttingen, 2018, funded by Erasmus+.</figcaption></figure>
+ </div>
+
+ <details class="more"><summary>Read the full CV</summary>
+ <h3 class="sh">Experience</h3>
+ <div class="row"><div><h3>Research Software Engineer</h3><small>GESIS – Leibniz Institute for the Social Sciences, Mannheim. Since 03/2026</small></div><p>Gathered requirements from researchers and data experts, designed and built MetaBridge and ScaleRep for the ItemDB research infrastructure, and kept stakeholders informed. Scrum team with Jira and Confluence, code review and quality gates. Presenting ScaleRep at EDDI 2026.</p></div>
+ <div class="row"><div><h3>Doctoral researcher</h3><small>Goethe University Frankfurt. 2021–2026</small></div><p>Research on subgraph search, indexing and mining in graph databases, with Neo4j, NetworkX and my own C++ and Java implementations, plus a multi-database retrieval system and CI/CD with GitHub Actions and Docker. Supported lectures on databases and data mining and mentored a master’s and a bachelor’s student.</p></div>
+ <div class="row"><div><h3>Freelance BI consultant</h3><small>Remote. 2025</small></div><p>Power BI dashboards for sales and finance, handed over with user training and documentation.</p></div>
+ <div class="row"><div><h3>Lecturer and programme leader</h3><small>Gyalpozhing College of Information Technology, Royal University of Bhutan. 2018–2021</small></div><p>As programme leader I led a team of more than 25 people, launched the Bachelor of Science in Information Technology and coordinated other programmes. I also led the digital literacy programme and ran two rounds of training in Bhutan, with a course that other institutions adopted. Taught C++, networking, web development and databases to 150+ students, and built an encrypted IoT energy-management system with Chulalongkorn University, Bangkok.</p></div>
+ <div class="row"><div><h3>System administrator</h3><small>Jigme Singye Wangchuck School of Law, Thimphu. 2016</small></div><p>Ran Linux and Windows servers for 50+ employees: uptime, IT security, backups and network troubleshooting.</p></div>
+
+ <h3 class="sh">Education</h3>
+ <div class="row"><div><h3>PhD in Computer Science</h3><small>Goethe University Frankfurt. 2021–2026</small></div><p>Thesis: <i>Subgraph Searching and Mining in Biological Graphs</i>. Supervisor: Prof. Dr. Lena Wiese. Funded by a DAAD Research Grant.</p></div>
+ <div class="row"><div><h3>M.Sc. Computer Systems and Networks</h3><small>University of Ruse, Bulgaria. 2016–2018</small></div><p>Grade 5.20 of 6.00, thesis graded 6.00. Worked with Laravel and PHP for my master’s project. Erasmus Mundus Fusion scholarship.</p></div>
+ <div class="row"><div><h3>B.E. Information Technology</h3><small>College of Science and Technology, Royal University of Bhutan. 2010–2015</small></div><p>Final project: face-recognition-based digital signatures for e-mail, in Java and OpenCV.</p></div>
+ <h3 class="sh">Training and community</h3>
+ <div class="row"><div><h3>Courses and workshops</h3><small>2017–2025</small></div><p>HPC workshops on Linux, Slurm and deep learning in Hessen (2024–2025). Microsoft Power BI Dashboard in a Day (2025). Deep learning summer school, Gdańsk (2020). Cisco CCNA Routing and Switching course and Introduction to Cybersecurity (2017). Supported Kubernetes training at a workshop at the National University of Laos.</p></div>
+ <div class="row"><div><h3>Volunteering</h3><small>Bhutan</small></div><p>Helped raise about USD 500 in three days at the Tarayana Foundation fair. Core member of my college’s environmental club, with school outreach on waste management. Mentored students who went on to win fellowships and exchange funding.</p></div>
+ </details>
+</div></section>
+
+
+<section id="research" class="sec"><div class="w">
+ <span class="lab">publications</span><h2>Research</h2>
+ <p class="lead">I work on graph databases, subgraph search, graph indexing and statistically significant subgraph mining, mostly on biological data.</p>
+ <div class="pubs">
+ <div class="pub"><span>2024</span><div><a href="https://doi.org/10.1007/s42979-024-03006-w">An Experimental Evaluation of Summarisation-Based Frequent Subgraph Mining for Subgraph Searching</a><span>C. Wangmo, L. Wiese. SN Computer Science 5(6)</span></div></div>
+ <div class="pub"><span>2023</span><div><a href="https://ceur-ws.org/Vol-3630/LWDA2023-paper10.pdf">SuMExplorer: Summarisation-based Frequent Subgraph Mining for Visual Exploratory Subgraph Searching</a><span>C. Wangmo, L. Wiese. LWDA 2023, CEUR-WS Vol. 3630</span></div></div>
+ <div class="pub"><span>2023</span><div><a href="https://doi.org/10.1007/978-3-031-37890-4_4">SubTempora: A Hybrid Approach for Optimising Subgraph Searching</a><span>C. Wangmo, L. Wiese. Communications in Computer and Information Science 1860, Springer</span></div></div>
+ <div class="pub"><span>2022</span><div><a href="https://doi.org/10.5220/0011350100003269">Efficient Subgraph Indexing for Biochemical Graphs</a><span>C. Wangmo, L. Wiese. DATA 2022, Lisbon. </span></div></div>
+ <div class="pub"><span>2018</span><div><a href="https://doi.org/10.1007/978-3-030-06016-9_3">Construction and Visualization of Dynamic Biological Networks: Benchmarking the Neo4J Graph Database</a><span>L. Wiese, C. Wangmo, L. Steuernagel, A. O. Schmitt, M. Gültas. DILS 2018, LNCS 11371, Springer. <a href="https://events.tib.eu/fileadmin/data/dils2018/paper/paper_10.pdf" style="font-size:inherit;text-decoration:underline">Open-access PDF</a></span></div></div>
+ <div class="pub"><span>next</span><div><a href="#research" style="text-decoration:none">Leveraging Weights for Efficient Statistically Significant Subgraph Mining</a><span>C. Wangmo, L. Wiese. In preparation</span></div></div>
+ </div>
+ <h3 class="sh">Talks</h3>
+ <div class="pubs" style="margin-top:14px">
+ <div class="pub"><span>2026</span><div><a href="https://eddi-conferences.eu/current/">Talk on ScaleRep at EDDI 2026, the 18th European DDI Users Conference</a><span>Brussels, 30 November to 4 December 2026. Upcoming</span></div></div>
+ <div class="pub"><span>2022</span><div><a href="https://doi.org/10.5220/0011350100003269">Efficient Subgraph Indexing for Biochemical Graphs</a><span>DATA 2022, Lisbon, July 2022</span></div></div>
+ </div>
+</div></section>
+
+</main>
+
+<section id="testimonials" class="sec" hidden><div class="w">
+ <span class="lab">testimonials</span><h2>What people say</h2>
+ <div class="tq" id="tq"></div>
+ <p class="tnote">Recommendations from my LinkedIn profile and notes sent to me directly, shown with attribution. <a href="testimonial.html">Worked with me? Share a few words.</a></p>
+</div></section>
+
+<div class="end" id="contact">
+ <div class="w sec">
+  <span class="lab">contact</span><h2>Let’s talk</h2>
+  <div class="cgrid" id="cgrid">
+   <div class="c-lead"><p class="lead">Tell me what you are building, researching or leading, and I’ll tell you how I can help. Write it here and it lands straight in my inbox, or use the address below.</p></div>
+   <div class="ios" id="ios">
+    <form id="mf" novalidate>
+     <div class="ios-head">
+      <div class="ios-grab" aria-hidden="true"></div>
+      <div class="ios-bar">
+       <button class="cancel" type="button" id="mc">Cancel</button>
+       <div class="ios-title">New Message</div>
+       <div class="ios-r">
+        <button class="ios-size" type="button" id="mz" aria-pressed="false" aria-label="Make the message window larger" title="Larger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-exp"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></g><g class="i-col"><path d="M13.5 6.5h-4v-4M9.5 6.5L14 2M2.5 9.5h4v4M6.5 9.5L2 14"/></g></svg></button>
+        <button class="ios-send" type="submit" id="ms" aria-label="Send message" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V2.5M3 7.5l5-5 5 5"/></svg></button>
+       </div>
+      </div>
+     </div>
+     <div class="ios-row"><label>To:</label><span class="ios-chip">Chimi Wangmo</span></div>
+     <div class="ios-row"><label for="mfrom">From:</label><input id="mfrom" name="email" type="email" autocomplete="email" inputmode="email" placeholder="your e-mail address"></div>
+     <div class="ios-row"><label for="mname">Name:</label><input id="mname" name="name" type="text" autocomplete="name" placeholder="optional"></div>
+     <div class="ios-row"><label for="msub">Subject:</label><input id="msub" name="subject" type="text" autocomplete="off"></div>
+     <textarea id="mbody" name="message" rows="8" aria-label="Message"></textarea>
+     <div class="ios-sig">Sent from my portfolio</div>
+     <input type="checkbox" id="mbot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+     <div class="ios-status" id="mst" role="status" aria-live="polite"></div>
+    </form>
+    <div class="ios-done" aria-live="polite">
+     <div class="ios-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+     <h3>Message sent</h3>
+     <p id="mdp">Thank you. I will reply soon.</p>
+     <button class="ios-again" type="button" id="mx">Write another</button>
+    </div>
+   </div>
+   <div class="c-aux">
+    <div class="mail"><a class="addr" href="mailto:wangmochim3y@gmail.com">wangmochim3y@gmail.com</a><button class="btn p" id="copy" type="button">Copy address</button></div>
+    <div class="cta" id="links"></div>
+    <p class="tlink">Worked with me? <a href="testimonial.html">Write a testimonial</a></p>
+   </div>
+  </div>
+ </div>
+ <div class="w"><footer>© 2026 Chimi Wangmo · <a href="testimonial.html">Worked with me? Write a testimonial</a></footer></div>
+</div>
+
+<script>
+/* Fill these in before going live. Empty links stay hidden. */
+const LINKS={GitHub:'https://github.com/chim3ywangmo',LinkedIn:'https://www.linkedin.com/in/chimi-wangmo-52238b100'};
+
+const S={java:'Java',spring:'Spring Boot',angular:'Angular',pg:'PostgreSQL',lb:'Liquibase',kc:'Keycloak',test:'Testing',etl:'ETL',graph:'Graph algorithms',nx:'NetworkX',idx:'Indexing',cpp:'C++',py:'Python',neo:'Neo4j',mongo:'MongoDB',ci:'CI/CD',ml:'Machine learning',bi:'Power BI',sql:'SQL'};
+const C=[
+{id:'eng',n:'Engineering',c:1,x:160,y:135,l:'#work',d:'Applications for research infrastructure at GESIS, from requirements and design to release: layered architecture, tests at three levels, versioned schemas.'},
+{id:'data',n:'Data systems',c:2,x:480,y:125,l:'#work',d:'Retrieval, integration and analytics across relational, document and graph databases.'},
+{id:'res',n:'Graph data',c:3,x:485,y:425,l:'#research',d:'Graph databases, subgraph search, indexing and mining, with analysis in Python and NetworkX. Published, and implemented as running software.'},
+{id:'tea',n:'Leading & teaching',c:4,x:155,y:428,l:'#about',d:'Led a team of 25+ as programme leader, launched a bachelor programme, taught 150+ students and built an encrypted IoT energy-prediction system.'}];
+const P=[
+{id:'scalerep',k:'eng',n:'ScaleRep',w:'GESIS, 2026',o:'FAIR by design, with DDI integration and three test levels',s:['java','spring','angular','pg','lb','kc','test','ci'],d:'Web application for survey response scales. I gathered the requirements with researchers, designed the application and its interface, and built it. It follows the FAIR principles and supports DDI integration. Spring Boot and Hibernate back end, Angular front end, hexagonal architecture, Keycloak security, Liquibase migrations and SonarQube analysis. I present it at EDDI 2026 in Brussels.'},
+{id:'meta',k:'eng',n:'MetaBridge',w:'GESIS, 2026',o:'Four international surveys imported into one infrastructure',s:['java','etl','pg'],d:'Java Swing ETL tool that imports ESS, PIAAC, PISA and EVS questionnaires. I worked out the requirements with the data experts and designed the multilingual workflow that matches answers across languages and keeps links to the original wording.'},
+{id:'retr',k:'data',n:'Retrieval system',w:'Goethe University, 2021–2026',o:'About 2x faster data access',s:['java','cpp','py','neo','pg','mongo','ci'],d:'Exploration-based query retrieval across Neo4j, PostgreSQL, MongoDB and Cassandra, with data compression and Docker and GitHub Actions pipelines for reproducible builds.'},
+{id:'dash',k:'data',n:'BI dashboards',w:'Freelance, 2025',o:'Delivered with training and documentation',s:['bi','sql'],d:'Interactive sales and finance dashboards in Power BI, with data models and DAX measures for forecasting, revenue and profit.'},
+{id:'subt',k:'res',n:'SubTempora',w:'PhD, 2022–2023',o:'85% less index memory',s:['cpp','graph','idx'],d:'Radix index variants with bitmap compression for biochemical subgraph search, in C++.'},
+{id:'sum',k:'res',n:'SuMExplorer',w:'PhD, 2022–2023',o:'About 2x faster subgraph search',s:['java','graph','idx'],d:'Visual tool in Java Swing for exploring exact and inexact subgraph search in large graph databases, built on summarisation and indexing.'},
+{id:'dna',k:'res',n:'DNABioGraph',w:'PhD, 2024',o:'Four retrieval algorithms for DNA storage',s:['java','idx','graph'],d:'A DAG-based index with parallelism and compression for retrieving biological data from DNA storage systems.'},
+{id:'mine',k:'res',n:'Subgraph mining',w:'PhD, 2024–2025',o:'Eight multithreaded C++ algorithms',s:['cpp','py','graph','nx'],d:'Statistically significant subgraph mining for graph classification, with weights to prune the search. Graph handling and analysis in Python with NetworkX.'},
+{id:'grn',k:'res',n:'Neo4j benchmark',w:'Göttingen, 2018',o:'Cache warming cut query time by about 64%',s:['neo','graph'],d:'Integrated three genomics data sets, including Gene Ontology data, into Neo4j and benchmarked about 25 Cypher queries on a gene regulatory network. My first paper, at DILS 2018.'},
+{id:'iot',k:'tea',n:'IoT energy system',w:'With Chulalongkorn University, 2019',o:'Encrypted, real-time energy prediction',s:['cpp','py','ml'],d:'IoT energy-management system using MQTT with encrypted communication and machine learning to predict usage patterns.'},
+{id:'lead',k:'tea',n:'Programme leadership',w:'Bhutan, 2018–2021',o:'Team of 25+ led, a bachelor programme launched',s:[],d:'Programme leader at Gyalpozhing College of IT. I led more than 25 people, launched the Bachelor of Science in Information Technology, coordinated other programmes and ran two rounds of digital literacy training in Bhutan.'},
+{id:'teach',k:'tea',n:'Teaching',w:'Bhutan and Frankfurt, 2018–2026',o:'150+ students taught',s:['cpp','py','sql'],d:'C++, networking, web development and databases at Gyalpozhing College of IT. Lecture support and thesis mentoring at Goethe University.'}];
+
+const N=[],E=[],ix={},q=document.getElementById('q'),ch=document.getElementById('chips'),B={},G={};
+const R=172,rad=a=>a*Math.PI/180,f1=v=>v.toFixed(1);
+C.forEach(c=>{c.t='c';ix[c.id]=c});
+/* technologies on the right half of the ring, projects grouped by cluster on the left half */
+const TO=['spring','angular','kc','lb','test','etl','pg','ci','java','mongo','neo','bi','sql','idx','graph','nx','cpp','py','ml'];
+TO.forEach((k,i)=>{const n={id:k,n:S[k],t:'s',a:-80+i*160/(TO.length-1)};N.push(n);ix[k]=n});
+let slot=0;const gap=.9,tot=P.length-1+(C.length-1)*gap;
+C.forEach(c=>{P.filter(p=>p.k===c.id).forEach((p,j)=>{p.t='p';p.c=c.c;p.a=260-slot*160/tot;if(!j)c.a0=p.a;c.a1=p.a;slot++;N.push(p);ix[p.id]=p;p.s.forEach(k=>E.push([p.id,k]))});slot+=gap});
+N.forEach(n=>{n.x=R*Math.cos(rad(n.a));n.y=R*Math.sin(rad(n.a))});
+const g=document.getElementById('g'),NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||g).appendChild(e);return e};
+mk('circle',{cx:0,cy:0,r:R,class:'ring'});
+const L=E.map(([a,b],i)=>{const A=ix[a],D=ix[b],k=.28;return{a,b,e:mk('path',{d:`M${f1(A.x)} ${f1(A.y)}C${f1(A.x*k)} ${f1(A.y*k)} ${f1(D.x*k)} ${f1(D.y*k)} ${f1(D.x)} ${f1(D.y)}`,class:'lk',stroke:`var(--c${A.c})`,pathLength:1,'stroke-dasharray':1,style:`animation-delay:${i*14}ms`})}});
+C.forEach(c=>{const pt=a=>f1(R*Math.cos(rad(a)))+' '+f1(R*Math.sin(rad(a)));G[c.id]=[mk('path',{d:`M${pt(c.a0+4)}A${R} ${R} 0 0 0 ${pt(c.a1-4)}`,class:'arc',stroke:`var(--c${c.c})`})]});
+N.forEach(n=>{const e=mk('g',{class:n.t==='p'?'pn':'sn',tabindex:0,role:'button','aria-label':n.n}),left=Math.cos(rad(n.a))<0;
+ mk('circle',{cx:f1(n.x),cy:f1(n.y),r:13,fill:'transparent'},e);
+ mk('circle',{cx:f1(n.x),cy:f1(n.y),r:n.t==='p'?6:3.5,class:'dot',fill:n.t==='p'?`var(--c${n.c})`:'var(--bg)',stroke:n.t==='p'?'var(--bg)':'var(--mut)','stroke-width':1.5},e);
+ mk('text',{transform:`rotate(${f1(left?n.a+180:n.a)})`,x:left?-(R+14):R+14,y:0,'text-anchor':left?'end':'start','dominant-baseline':'central'},e).textContent=n.n;
+ e.addEventListener('click',()=>pick(n.id));
+ e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();pick(n.id)}});
+ e.addEventListener('mouseenter',()=>set(n.id));e.addEventListener('mouseleave',()=>set(cur));
+ e.addEventListener('focus',()=>set(n.id));e.addEventListener('blur',()=>set(cur));G[n.id]=[e]});
+function set(id){const on=new Set(),n=id&&ix[id];if(n){on.add(id);
+ if(n.t==='c')P.forEach(p=>{if(p.k===id){on.add(p.id);p.s.forEach(k=>on.add(k))}});
+ else E.forEach(([a,b])=>{if(a===id)on.add(b);if(b===id)on.add(a)});
+ if(n.t==='p')on.add(n.k);
+ if(n.t==='s')P.forEach(p=>{if(on.has(p.id))on.add(p.k)})}
+ [...C,...N].forEach(m=>G[m.id].forEach(e=>e.classList.toggle('dim',!!n&&!on.has(m.id))));
+ L.forEach(l=>{const m=n&&(n.t==='c'?ix[l.a].k===id:l.a===id||l.b===id);l.e.classList.toggle('on',!!m);l.e.classList.toggle('dim',!!n&&!m)})}
+const chip=(i,sel)=>`<button type="button" data-i="${i}" aria-pressed="${!!sel}">${ix[i].t==='p'?`<i style="background:var(--c${ix[i].c})"></i>`:''}${ix[i].n}</button>`;
+function info(id){const n=id&&ix[id];let h;
+ if(!n)h=`<h3>All projects</h3><p>${P.length} projects across ${C.length} areas: ${C.map(c=>P.filter(x=>x.k===c.id).length+' in '+c.n.toLowerCase()).join(', ')}. Each line on the ring joins a project to the tools it used. Pick a project below, choose an area above, or select any tool to see where it was used.</p><div class="chips">${P.map(p=>chip(p.id)).join('')}</div>`;
+ else if(n.t==='s'){const ps=P.filter(p=>p.s.includes(id));h=`<h3>${n.n}</h3><p>Used in ${ps.length} project${ps.length>1?'s':''}. Pick one to read about it.</p><div class="chips">${ps.map(p=>chip(p.id)).join('')}</div>`}
+ else{const c=n.t==='c'?n:ix[n.k],p=n.t==='p'?n:null;
+  h=`<h3 style="color:var(--c${c.c})">${c.n}</h3><p>${c.d}</p><div class="chips">${P.filter(x=>x.k===c.id).map(x=>chip(x.id,x===p)).join('')}</div>`;
+  if(p)h+=`<div class="pd"><h4>${p.n}</h4><small>${p.w}</small><p class="res">${p.o}</p><p>${p.d}</p><div class="chips tech">${p.s.map(k=>chip(k)).join('')}</div></div>`}
+ q.innerHTML=h;q.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.i,1)))}
+let cur=null;
+function pick(id,f){cur=(!f&&cur===id)?null:id;set(cur);info(cur);hook(cur)}
+
+/* area filter, linked to the graph and the panel */
+const fb=document.getElementById('filt');
+[['','All'],...C.map(c=>[c.id,c.n,c.c])].forEach(([k,n,c])=>{const b=document.createElement('button');b.type='button';b.innerHTML=(c?`<i style="background:var(--c${c})"></i>`:'')+n;b.dataset.k=k;b.addEventListener('click',()=>{const f=k&&P.find(x=>x.k===k);pick(f?f.id:null,1)});fb.appendChild(b)});
+function hook(c){const n=c&&ix[c],k=!n?'':n.t==='c'?c:n.t==='p'?n.k:'';[...fb.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+pick(null,1);
+
+/* hero: live particle network; closed triangles (graph motifs) are shaded */
+(function(){const cv=document.getElementById('net');if(!cv)return;const cx=cv.getContext('2d'),hero=cv.parentElement,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let W=0,H=0,D=1,P=[],mouse=null,raf=0,vis=true,cN='#888',cT='#3F8A79',tick=0,base=0;
+ const tok=()=>{const s=getComputedStyle(document.documentElement);cN=s.getPropertyValue('--net').trim()||cN;cT=s.getPropertyValue('--teal').trim()||cT};
+ const add=(x,y)=>P.push({x,y,vx:(Math.random()-.5)*.55,vy:(Math.random()-.5)*.55,r:2+Math.random()*Math.random()*15});
+ function size(){D=Math.min(window.devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);base=Math.round(Math.min(84,Math.max(26,W*H/12500)));while(P.length<base)add(Math.random()*W,Math.random()*H);if(P.length>base+24)P.length=base+24;tok();if(still||!raf)draw()}
+ function draw(){cx.clearRect(0,0,W,H);const L=Math.min(172,W/4+70),n=P.length,adj=[],near=[];
+  for(const p of P){if(!still){p.x+=p.vx;p.y+=p.vy}
+   if(mouse){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);if(d<150&&d>0){const f=(150-d)/150*2.4;p.x+=dx/d*f;p.y+=dy/d*f}}
+   if(p.x<-24)p.x=W+24;else if(p.x>W+24)p.x=-24;if(p.y<-24)p.y=H+24;else if(p.y>H+24)p.y=-24}
+  cx.lineWidth=1;cx.strokeStyle=cN;
+  for(let i=0;i<n;i++){adj[i]=[];near[i]=[];for(let j=i+1;j<n;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<L){adj[i].push(j);if(d<L*.58)near[i].push(j);cx.globalAlpha=.42*(1-d/L);cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}}
+  cx.fillStyle=cT;cx.globalAlpha=.13;
+  for(let i=0;i<n;i++)for(const j of near[i])for(const k of near[j])if(near[i].includes(k)){cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.lineTo(P[k].x,P[k].y);cx.fill()}
+  cx.fillStyle=cN;cx.globalAlpha=.4;for(const p of P){cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
+  cx.globalAlpha=1}
+ function loop(){if(++tick%90===0)tok();draw();raf=vis?requestAnimationFrame(loop):0}
+ size();addEventListener('resize',size);
+ if(!still){new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(hero);
+  hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mouse={x:e.clientX-b.left,y:e.clientY-b.top}});
+  hero.addEventListener('pointerleave',()=>mouse=null);
+  hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const b=cv.getBoundingClientRect();for(let i=0;i<3;i++)add(e.clientX-b.left+(Math.random()-.5)*40,e.clientY-b.top+(Math.random()-.5)*40);if(P.length>base+24)P.splice(0,P.length-base-24)});
+  /* typed labels and counting numbers */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,t=el.dataset.t;let i=0;el.textContent='';const iv=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},65)}),{threshold:.6});
+  document.querySelectorAll('.lab').forEach(l=>{l.dataset.t=l.textContent;io.observe(l)});
+  document.querySelectorAll('.stats b').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',t0=performance.now();(function up(t){const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(up)})(t0)})}
+})();
+
+/* career timeline */
+const TL=[
+ {l:0,a:2010.5,b:2015.5,n:'B.E. Information Technology',w:'2010–2015, Royal University of Bhutan',d:'Bachelor of Engineering on a Royal University Scholarship. Final project: face-recognition-based digital signatures for e-mail.'},
+ {l:0,a:2016.75,b:2018.5,n:'M.Sc. Networks',t:'M.Sc. Computer Systems and Networks',w:'2016–2018, University of Ruse, Bulgaria',d:'Erasmus Mundus Fusion scholarship. Thesis graded 6.00 of 6.00.'},
+ {l:0,a:2021.25,b:2026.5,n:'PhD Computer Science',w:'2021–2026, Goethe University Frankfurt',d:'Thesis on subgraph searching and mining in biological graphs, funded by a DAAD Research Grant.'},
+ {l:1,a:2016.0,b:2016.6,n:'Sysadmin',t:'System administrator',w:'2016, Jigme Singye Wangchuck School of Law, Thimphu',d:'Linux and Windows servers for 50+ staff: uptime, security and backups.'},
+ {l:1,a:2018.6,b:2021.2,n:'Programme leader',t:'Lecturer and programme leader',w:'2018–2021, Gyalpozhing College of Information Technology, Bhutan',d:'Led a team of more than 25, launched a bachelor programme and taught 150+ students.'},
+ {l:1,a:2021.25,b:2026.15,n:'Researcher and teaching',t:'Doctoral researcher',w:'2021–2026, Goethe University Frankfurt',d:'Built graph search and retrieval systems, supported database lectures and mentored students.'},
+ {l:1,a:2026.2,b:2026.9,n:'GESIS',t:'Research Software Engineer',w:'Since March 2026, GESIS – Leibniz Institute, Mannheim',d:'Gathered requirements, designed and built MetaBridge and ScaleRep for survey data infrastructure.'},
+ {l:2,a:2010.5,n:'Royal University Scholarship',w:'2010, Bhutan',d:'Funded my bachelor’s degree.'},
+ {l:2,a:2016.75,n:'Erasmus Mundus Fusion scholarship',w:'2016, Bulgaria',d:'Funded my master’s degree at the University of Ruse.'},
+ {l:2,a:2018.25,n:'IIIT Hyderabad',w:'February to May 2018, India',d:'Training in computational thinking, programming and algorithms.'},
+ {l:2,a:2018.5,n:'Erasmus+ visit to Göttingen',w:'July 2018, Germany',d:'Guest lecturer visit that led to my first paper.'},
+ {l:2,a:2018.62,n:'APIGA fellowship',w:'July 2018, Gwangju, South Korea',d:'Asia Pacific Internet Governance Academy.'},
+ {l:2,a:2019.12,n:'APRICOT Fellowship',w:'February 2019, Daejeon, South Korea',d:'Workshop on campus network design and operations.'},
+ {l:2,a:2019.4,n:'OF@TEIN+ scholarship',w:'May 2019, Chulalongkorn University, Bangkok',d:'Research visit, where I lectured on the Neo4j graph database.'},
+ {l:2,a:2021.3,n:'DAAD Research Grant',w:'2021–2025, Germany',d:'Funded my doctorate in Frankfurt.'},
+ {l:3,a:2018.9,n:'Paper at DILS 2018',w:'2018',d:'Benchmarking the Neo4j graph database for dynamic biological networks.'},
+ {l:3,a:2022.53,n:'Paper and talk at DATA 2022',w:'July 2022, Lisbon',d:'Efficient subgraph indexing for biochemical graphs.'},
+ {l:3,a:2023.45,n:'Paper in CCIS, Springer',w:'2023',d:'SubTempora, a hybrid approach for optimising subgraph searching.'},
+ {l:3,a:2023.8,n:'Paper at LWDA 2023',w:'2023',d:'SuMExplorer, visual exploratory subgraph searching.'},
+ {l:3,a:2024.6,n:'Paper in SN Computer Science',w:'2024',d:'Experimental evaluation of summarisation-based frequent subgraph mining.'},
+ {l:3,a:2026.92,n:'Talk at EDDI 2026',w:'30 November to 4 December 2026, Brussels. Upcoming',d:'Talk on ScaleRep at the 18th European DDI Users Conference.',up:1}];
+(function(){const v=document.getElementById('tl'),ti=document.getElementById('ti'),X=y=>130+(y-2010)*50.3,LY=[46,104,162,220],els=[];
+ const m=(t,a,p)=>mk(t,a,p||v);
+ for(let y=2010;y<=2026;y+=2){m('line',{x1:X(y),y1:18,x2:X(y),y2:248,class:'tg'});m('text',{x:X(y),y:270,'text-anchor':'middle',class:'ty'}).textContent=y}
+ ['Study','Work','Awards and visits','Papers and talks'].forEach((n,i)=>m('text',{x:0,y:LY[i]+4,class:'tn'}).textContent=n);
+ TL.forEach((t,i)=>{const e=m('g',{tabindex:0,role:'button','aria-label':t.t||t.n,class:'ti'}),c=`var(--c${[2,1,4,3][t.l]})`,y=LY[t.l];
+  if(t.b){m('rect',{x:X(t.a),y:y-7,width:X(t.b)-X(t.a),height:14,rx:7,fill:c},e);m('text',{x:X(t.a),y:y-14,class:'tb'},e).textContent=t.n}
+  else{const yy=y+(i%2?7:-7);m('circle',{cx:X(t.a),cy:yy,r:12,fill:'transparent'},e);m('circle',{cx:X(t.a),cy:yy,r:6,class:'td',fill:t.up?'var(--bg)':c,stroke:c,'stroke-width':2},e)}
+  const on=()=>{els.forEach(x=>x.classList.remove('on'));e.classList.add('on');ti.innerHTML=`<h3>${t.t||t.n}</h3><small>${t.w}</small><p>${t.d}</p>`};
+  ['mouseenter','focus','click'].forEach(k=>e.addEventListener(k,on));els.push(e);if(t.n==='GESIS')on()})})();
+
+/* contact */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',()=>{const done=()=>{cp.textContent='Address copied';setTimeout(()=>cp.textContent='Copy address',1800)};
+ const sel=()=>{const r=document.createRange();r.selectNodeContents(document.querySelector('.addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Address selected'};
+ try{navigator.clipboard.writeText('wangmochim3y@gmail.com').then(done,sel)}catch(e){sel()}});
+const lk=document.getElementById('links');
+Object.keys(LINKS).forEach(k=>{if(LINKS[k]){const a=document.createElement('a');a.className='btn';a.href=LINKS[k];a.textContent=k;a.rel='me noopener';lk.appendChild(a)}});
+
+/* Mail form. Messages are delivered by Web3Forms: paste your access key into MAILKEY.
+   While MAILKEY is empty, Send opens the visitor's own mail app with the text filled in.
+   The address used for that comes from the contact row above, so it is only written once. */
+const MAILKEY='48c03372-2745-4596-bd52-ba08eefa0e64';
+const MAILTO=((document.querySelector('.addr')||{}).textContent||'').trim();
+(function(){const f=document.getElementById('mf');if(!f)return;
+ const $=id=>document.getElementById(id),em=$('mfrom'),nm=$('mname'),sb=$('msub'),bd=$('mbody'),sd=$('ms'),st=$('mst'),box=$('ios'),grid=$('cgrid'),zb=$('mz');
+ const ok=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())&&bd.value.trim().length>0;
+ const upd=()=>{sd.disabled=!ok()};
+ const grow=()=>{const m=parseFloat(getComputedStyle(bd).minHeight)||190;bd.style.height='auto';bd.style.height=Math.max(m,bd.scrollHeight)+'px'};
+ const say=(t,bad)=>{st.textContent=t;st.className='ios-status'+(bad?' err':'')};
+ [em,nm,sb,bd].forEach(e=>e.addEventListener('input',()=>{upd();if(e===bd)grow()}));
+ zb.addEventListener('click',()=>{const on=grid.classList.toggle('big');zb.setAttribute('aria-pressed',on);zb.setAttribute('aria-label',on?'Make the message window smaller':'Make the message window larger');zb.title=on?'Smaller':'Larger';bd.style.height='';grow()});
+ f.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&ok())sd.click()});
+ $('mc').addEventListener('click',()=>{f.reset();upd();bd.style.height='';grow();say('');em.focus({preventScroll:true})});
+ $('mx').addEventListener('click',()=>{box.classList.remove('sent');f.reset();upd();bd.style.height='';grow();say('');bd.focus({preventScroll:true})});
+ const ref=(new URLSearchParams(location.search).get('ref')||'').replace(/[^\w.-]/g,'').slice(0,40);
+ f.addEventListener('submit',async e=>{e.preventDefault();if(!ok()||$('mbot').checked)return;
+  const subject=sb.value.trim()||'Message from your portfolio',mail=em.value.trim(),
+   text=bd.value.trim()+'\n\n—\nSent from the portfolio'+(ref?' (ref: '+ref+')':'');
+  if(!MAILKEY){location.href='mailto:'+MAILTO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text+'\n\nReply to: '+mail);say('Opening your mail app. If nothing happens, write to '+MAILTO+'.');return}
+  sd.disabled=true;say('Sending…');
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({access_key:MAILKEY,subject:subject,from_name:'Portfolio',name:nm.value.trim()||'Website visitor',email:mail,replyto:mail,message:text})});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.success!==false){$('mdp').textContent='Thank you. I will reply to '+mail+'.';box.classList.add('sent');say('');return}
+   throw 0}catch(_){upd();say('That did not go through. Please write to '+MAILTO+' instead.',1)}});
+ grow();
+})();
+
+/* Visit counter: GoatCounter, no cookies. Put your site code here (the part before .goatcounter.com).
+   While GC is empty nothing is loaded and nothing is tracked. Open a link with ?ref=name to see which link a visit came from. */
+const GC='';
+if(GC){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
+const fn=[];if(GC)fn.push('Visits are counted without cookies (GoatCounter).');if(MAILKEY)fn.push('Messages sent through the form are delivered by Web3Forms.');
+if(fn.length){const ft=document.querySelector('footer');if(ft)ft.textContent+=' · '+fn.join(' ')}
+
+/* testimonials: reads testimonials.json, shows the section only if it holds approved entries */
+(async function(){try{const r=await fetch('/api/testimonials',{cache:'no-cache'});if(!r.ok)return;const list=((await r.json()).testimonials||[]).filter(t=>t&&t.name&&t.quote);if(!list.length)return;
+ const sec=document.getElementById('testimonials'),box=document.getElementById('tq'),ok=u=>/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//i.test(u||'');
+ if(list.length===1)box.classList.add('one');
+ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ list.forEach(t=>{const f=el('figure'),b=el('blockquote','',t.quote),c=el('figcaption');
+  const ini=t.name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+  c.append(el('div','av',ini),el('b','',t.name),el('div','rl',[t.role,t.company].filter(Boolean).join(', ')+(t.relationship?' · '+t.relationship:'')));
+  const src=el('div','src');
+  if(t.source)src.appendChild(el('span','',t.source+(t.date?' · '+t.date:'')));
+  if(t.sourceUrl&&ok(t.sourceUrl)){const a=el('a','','See it on LinkedIn');a.href=t.sourceUrl;a.target='_blank';a.rel='noopener';src.appendChild(a)}
+  if(t.linkedinConsent&&ok(t.linkedin)){const a=el('a','','LinkedIn profile');a.href=t.linkedin;a.target='_blank';a.rel='noopener';src.appendChild(a)}
+  if(t.share){const a=el('a','','Share on LinkedIn');a.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(location.origin+location.pathname+'#testimonials');a.target='_blank';a.rel='noopener';src.appendChild(a)}
+  if(src.children.length)c.appendChild(src);
+  f.append(b,c);box.appendChild(f)});
+ sec.hidden=false;
+ const nav=document.querySelector('.top nav'),ct=nav.querySelector('a.btn'),a=el('a','','Testimonials');a.href='#testimonials';nav.insertBefore(a,ct)
+}catch(e){}})();
+</script>
+</body>
+</html>

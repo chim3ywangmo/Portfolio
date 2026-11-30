@@ -1,0 +1,20 @@
+{
+  // The name must match your Cloudflare Worker (your site is portfolio.<account>.workers.dev)
+  "name": "portfolio",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Only /api/* runs the Worker. Everything else is served as a static file.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-testimonials",
+      // Paste the Database ID from Cloudflare (Storage & databases > D1) in place of the text below
+      "database_id": "PASTE-YOUR-D1-DATABASE-ID-HERE"
+    }
+  ]
+}
