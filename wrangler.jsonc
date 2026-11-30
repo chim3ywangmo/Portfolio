@@ -14,7 +14,7 @@
       "binding": "DB",
       "database_name": "portfolio-testimonials",
       // Paste the Database ID from Cloudflare (Storage & databases > D1) in place of the text below
-      "database_id": "PASTE-YOUR-D1-DATABASE-ID-HERE"
+      "database_id": "e193ed86-9c86-46b2-9d96-eb0781083d3f"
     }
   ]
 }
