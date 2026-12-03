@@ -636,7 +636,7 @@ const MAILTO=((document.querySelector('.addr')||{}).textContent||'').trim();
 
 /* Visit counter: GoatCounter, no cookies. Put your site code here (the part before .goatcounter.com).
    While GC is empty nothing is loaded and nothing is tracked. Open a link with ?ref=name to see which link a visit came from. */
-const GC='';
+const GC='wangmochim3y';
 if(GC){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
 const fn=[];if(GC)fn.push('Visits are counted without cookies (GoatCounter).');if(MAILKEY)fn.push('Messages sent through the form are delivered by Web3Forms.');
 if(fn.length){const ft=document.querySelector('footer');if(ft)ft.textContent+=' · '+fn.join(' ')}
